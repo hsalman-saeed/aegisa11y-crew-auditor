@@ -1,0 +1,28 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Crew self-check",
+      "trigger": "PostFileSave",
+      "matcher": "^(src|bin|test)/.*\\.(ts|mjs)$",
+      "action": {
+        "type": "command",
+        "command": "npm test"
+      },
+      "description": "Read-only: runs the crew's own tests after an agent saves a source, command line or test file. It never edits, commits or pushes files.",
+      "timeout": 120,
+      "enabled": true
+    },
+    {
+      "name": "Crew audits itself",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "node bin/crew-auditor.mjs . --stdout --fail-on high"
+      },
+      "description": "Read-only: when the agent finishes a turn, the crew triages its own repository and prints the report. It writes no files and never edits, commits or pushes.",
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}

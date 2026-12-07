@@ -1,0 +1,22 @@
+{
+  "name": "aegisa11y-crew-auditor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A read-only Kiro crew that triages accessibility and foundation-drift signals in any React or TypeScript project and writes a human-reviewable report.",
+  "license": "MIT",
+  "author": "Hafiz Muhammad Salman",
+  "engines": {
+    "node": ">=24.15.0 <25"
+  },
+  "bin": {
+    "crew-auditor": "./bin/crew-auditor.mjs"
+  },
+  "exports": {
+    ".": "./src/auditor.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "audit": "node bin/crew-auditor.mjs"
+  }
+}

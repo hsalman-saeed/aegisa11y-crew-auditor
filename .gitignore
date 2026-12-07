@@ -1,0 +1,11 @@
+# Dependencies and build output
+node_modules/
+dist/
+# Local environment files (never commit secrets)
+.env
+.env.*
+# Reports written by the auditor when run on this repository
+crew-report/
+a11y-triage-report.md
+a11y-triage-report.json
+# The .kiro folder is part of the project and is always committed.
